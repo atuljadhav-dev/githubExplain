@@ -56,7 +56,6 @@ const Bot = ({ owner, repo, openFile, changeFile }) => {
             }
             setChat(response.data.message);
         } catch (e) {
-            console.error("API error:", e.message);
             const errorResponse = {
                 role: "model",
                 parts: [
@@ -72,14 +71,14 @@ const Bot = ({ owner, repo, openFile, changeFile }) => {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="fixed w-full flex flex-col items-end bottom-6 right-6 z-50">
             <button
                 className="text-xl bg-indigo-600 text-white rounded-full p-4 shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-gray-900 transition-transform hover:scale-110"
                 onClick={() => setOpenChat(!openChat)}>
                 {openChat ? "✕" : "🤖"}
             </button>
             {openChat && (
-                <div className="absolute bottom-16 right-0 h-[75vh] w-96 bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fadeIn">
+                <div className="absolute bottom-16 right-0 h-[75vh] md:w-96 w-[90%] bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl flex flex-col  overflow-hidden animate-fadeIn">
                     <div className="bg-gray-800 text-white p-4 font-semibold text-lg flex items-center gap-3 border-b border-gray-700">
                         <span className="text-2xl">🤖</span> AI Assistant
                     </div>
@@ -142,7 +141,7 @@ const Bot = ({ owner, repo, openFile, changeFile }) => {
                         />
                         <button
                             onClick={handleSend}
-                            className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-r-lg hover:bg-indigo-700 transition-colors disabled:bg-indigo-800 disabled:cursor-not-allowed"
+                            className="px-5 py-3 bg-indigo-600 text-white font-medium rounded-r-lg hover:bg-indigo-700 transition-colors disabled:bg-indigo-800 disabled:cursor-not-allowed"
                             disabled={isLoading}>
                             Send
                         </button>

@@ -24,7 +24,9 @@ const fileIcons = {
 };
 
 const Page = () => {
-    const { owner, repo } = useParams();
+    const params = useParams();
+    const [owner, setOwner] = useState("");
+    const [repo, setRepo] = useState("");
     const [files, setFiles] = useState(null);
     const [expandedDirs, setExpandedDirs] = useState([]);
     const [lastOpen, setLastOpen] = useState([]);
@@ -35,7 +37,16 @@ const Page = () => {
     const [code, setCode] = useState("");
     const [loadFiles, setLoadFiles] = useState([]);
     const [fileLoading, setFielLoading] = useState(false);
-
+    const [showMenu, setShowMenu] = useState(false);
+    useEffect(() => {
+        setOwner(params.owner.toLowerCase());
+        let reponame = params.repo.toLowerCase();
+        if (reponame.includes(".git")) {
+            setRepo(reponame.slice(0, -4));
+        } else {
+            setRepo(reponame);
+        }
+    }, [params]);
     useEffect(() => {
         if (openFile) {
             document.title = `${openFile.name} - ${owner}/${repo}`;
@@ -63,6 +74,7 @@ const Page = () => {
         if (!openFiles.some((f) => f.path === newFile.path)) {
             setOpenFiles([...openFiles, newFile]);
         }
+        setShowMenu(false);
     };
     useEffect(() => {
         const fetchAndHighlight = async () => {
@@ -83,7 +95,6 @@ const Page = () => {
                         ...prev,
                         [openFile.name]: data,
                     }));
-
                     setCode(
                         hljs.getLanguage(language)
                             ? hljs.highlight(data, { language }).value
@@ -99,14 +110,14 @@ const Page = () => {
 
     useEffect(() => {
         const fetchData = async () => {
+            if (!owner || !repo) return;
             try {
                 const res = await axios.post("/api/get-repo-files", {
-                    owner,
-                    repo,
+                    owner: owner,
+                    repo: repo,
                 });
                 setFiles(res.data.data.files);
             } catch (e) {
-                console.error(e);
                 setLoading(e.response?.data?.message || "Error loading repo");
             }
         };
@@ -211,7 +222,7 @@ const Page = () => {
     const open = () => {
         if (!openFile) {
             return (
-                <div className="h-full flex flex-col justify-center items-center text-gray-500">
+                <div className="h-full w-full flex flex-col justify-center items-center  text-gray-500">
                     <div className="text-5xl mb-4">🖥️</div>
                     <h2 className="text-2xl font-semibold">
                         Welcome to the Code Viewer
@@ -272,14 +283,43 @@ const Page = () => {
     };
 
     return (
-        <div className="flex h-screen bg-gray-950 text-gray-200 font-sans">
-            <aside className="w-[22%] h-full p-4 text-sm overflow-y-auto bg-gray-900 border-r border-gray-800 shadow-inner">
-                <h2 className="font-bold text-lg text-white mb-4 px-2">
-                    {repo}
-                </h2>
-                <div className="space-y-1">{dirShow(files)}</div>
+        <div className="flex h-screen w-full bg-gray-950 text-gray-200 font-sans">
+            <aside
+                className={`${
+                    showMenu
+                        ? "md:w-[22%] w-full"
+                        : "md:w-auto w-fit max-h-fit border top-2 left-2"
+                } h-full absolute   md:sticky z-50 p-4 text-sm overflow-y-auto bg-gray-900 border-r border-gray-800 shadow-inner`}>
+                {showMenu ? (
+                    <>
+                        <div className="flex justify-between items-center w-full">
+                            <h2 className="font-bold text-lg text-white mb-4 px-2 capitalize ">
+                                {repo}
+                            </h2>
+                            <button
+                                className=" cursor-pointer text-2xl"
+                                onClick={() => {
+                                    setShowMenu(false);
+                                }}>
+                                X
+                            </button>
+                        </div>
+                        <div className="space-y-1">{dirShow(files)}</div>
+                    </>
+                ) : (
+                    <button
+                        className="w-full h-fit cursor-pointer text-2xl"
+                        onClick={() => {
+                            setShowMenu(true);
+                        }}>
+                        =
+                    </button>
+                )}
             </aside>
-            <main className="h-full w-[78%] flex flex-col">
+            <main
+                className={`h-full w-full   flex flex-col ${
+                    showMenu ? "md:w-[78%]" : ""
+                }`}>
                 <div
                     ref={tabsContainerRef}
                     className="bg-gray-900 text-white flex items-center overflow-x-auto border-b border-gray-800 shadow-md">

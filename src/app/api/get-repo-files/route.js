@@ -126,7 +126,6 @@ export async function POST(request) {
             { status: 200 }
         );
     } catch (error) {
-        console.error("Error in POST /api/repo-data:", error);
         return Response.json(
             { success: false, message: error.message },
             { status: 500 }

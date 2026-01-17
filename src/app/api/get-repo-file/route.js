@@ -61,7 +61,6 @@ export async function GET(request) {
             { status: 200 }
         );
     } catch (error) {
-        console.error("Error in GET /api/repo-file:", error);
         return Response.json(
             { success: false, message: error.message },
             { status: 500 }

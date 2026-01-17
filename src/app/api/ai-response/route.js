@@ -4,7 +4,6 @@ import axios from "axios";
 export async function POST(request) {
     let { conversation, owner, repo, openFile = "" } = await request.json();
     const state = { openFile };
-    console.log(JSON.stringify(conversation));
     const toolFunctions = {
         getFileContent: async ({ owner, repo, filePath }) => {
             const res = await axios.get(
@@ -25,7 +24,7 @@ export async function POST(request) {
 
     const processRes = async (conversation, systemInstruction, retries) => {
         const res = await ai.models.generateContent({
-            model: "gemini-2.0-flash",
+            model: "gemini-2.5-flash",
             contents: conversation,
             config: {
                 systemInstruction,
@@ -164,7 +163,6 @@ Let’s dive in 🚀 — ask me anything about your repo, and I’ll guide you t
             { status: 200 }
         );
     } catch (e) {
-        console.error("Gemini error:", e.message);
         return Response.json(
             { success: false, error: e.message },
             { status: 500 }

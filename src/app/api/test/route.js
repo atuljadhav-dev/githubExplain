@@ -1,12 +1,16 @@
+import dbConnect from "@/lib/dbConnet";
 import { octokit } from "@/lib/githubConfig";
+import { RepoModel } from "@/models/Repo";
 
 export async function GET() {
     try {
-        const res= await octokit.rest.repos.getContent({
-            owner: "atulj4723",
-            repo: "Spotify",
-            //path: "index.html",
-        });
+        // const res = await octokit.rest.repos.getContent({
+        //     owner: "atulj4723",
+        //     repo: "Spotify",
+        //     //path: "index.html",
+        // });
+        await dbConnect();
+        const res = await RepoModel.find({});
 
         return Response.json(
             {

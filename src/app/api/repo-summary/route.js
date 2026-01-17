@@ -26,7 +26,7 @@ export async function POST(request) {
         );
 
         const array = await ai.models.generateContent({
-            model: "gemini-2.0-flash",
+            model: "gemini-2.5-flash",
             contents: [
                 {
                     role: "user",
@@ -104,7 +104,7 @@ Do not include any explanation or extra text — just return a valid JSON array 
         };
         const content = await final(finalData);
         const res = await ai.models.generateContent({
-            model: "gemini-2.0-flash",
+            model: "gemini-2.5-flash",
             contents: [
                 {
                     role: "user",

@@ -25,7 +25,6 @@ export async function POST(request) {
         const res = generate(data.files.files, "");
         return Response.json({ success: true, message: res }, { status: 200 });
     } catch (e) {
-        console.log(e);
         return Response.json(
             { success: false, message: e.message },
             { status: 400 }
