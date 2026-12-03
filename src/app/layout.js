@@ -36,7 +36,7 @@ export const metadata = {
     category: "technology",
     referrer: "origin-when-cross-origin",
     icons: {
-        icon: [{ url: "https://githubexplain.atuljadhav.dev/logo.png", type: "image/x-icon" }],
+        icon: [{ url: "https://githubexplain.atuljadhav.dev/logo.png", type: "image/png" }],
         shortcut: ["https://githubexplain.atuljadhav.dev/logo.png"],
         apple: [{ url: "https://githubexplain.atuljadhav.dev/logo.png", type: "image/png" }],
     },
